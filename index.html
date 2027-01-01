@@ -23,7 +23,7 @@ const field=(label,name,ph='',type='text')=>`<label>${label}<input class="field"
 const area=(label,name,ph='')=>`<label>${label}<textarea class="field" rows="3" name="${name}" placeholder="${ph}"></textarea></label>`;
 const select=(label,name,opts)=>`<label>${label}<select class="field" name="${name}">${opts.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label>`;
 function form(id,fields,button='Save entry'){return card(`<div class="sub">Add something new</div><form id="${id}">${fields}<button class="btn full">${button}</button></form>`)}
-function list(key,fn){return d[key].length?d[key].map(x=>`<div class="row"><div class="rowmain">${fn(x)}</div><button class="del" data-del="${key}" data-id="${x.id}" aria-label="Delete">×</button></div>`).join(''):'<div class="empty">Nothing here yet. Add your first entry when you're ready.</div>'}
+function list(key,fn){return d[key].length?d[key].map(x=>`<div class="row"><div class="rowmain">${fn(x)}</div><button class="del" data-del="${key}" data-id="${x.id}" aria-label="Delete">×</button></div>`).join(''):'<div class="empty">Nothing here yet. Add your first entry when you are ready.</div>'}
 function section(title,key,fn){return card(`<div class="sub">${title}</div>${list(key,fn)}`)}
 function record(id,key,convert=x=>x){let f=$('#'+id);if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();let x={id:uid()};for(let [k,v] of new FormData(f))x[k]=v.trim();d[key].push(convert(x));save();render()})}
 function transactionStats(){let m=today().slice(0,7),a=d.transactions.filter(x=>x.date?.startsWith(m)),income=sum(a.filter(x=>x.type==='Income'),'amount'),out=sum(a.filter(x=>x.type==='Expense'),'amount');return {income,out,net:income-out}}
